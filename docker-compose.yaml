@@ -1,0 +1,17 @@
+services:
+  nginx:
+    container_name: nginx
+    build:
+      context: .
+      dockerfile: docker/nginx/Dockerfile
+      args:
+        basic_auth: ${BASIC_AUTH}
+    environment:
+      - APP_DOMAIN=${APP_DOMAIN}
+      - BASIC_AUTH=${BASIC_AUTH} #0 or 1
+      - BASIC_AUTH_USER=${BASIC_AUTH_USER}
+      - BASIC_AUTH_PASSWORD=${BASIC_AUTH_PASSWORD}
+      - BASIC_AUTH_CONF_FILE=/etc/nginx/basic_auth.conf
+    ports:
+      - "80:80"
+    restart: always

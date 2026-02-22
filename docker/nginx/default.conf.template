@@ -1,0 +1,15 @@
+server {
+   # Порт, на котором работает nginx
+   listen [::]:80;
+   listen 80;
+
+   server_name ${APP_DOMAIN};
+
+   location / {
+      # подключаем файл с настроками для авторизации, созданный в скрипте 1-check-basic-auth.sh
+      include ${BASIC_AUTH_CONF_FILE};
+
+      root /usr/share/nginx/html;
+      index index.html;
+   }
+}
